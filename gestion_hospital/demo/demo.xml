@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+
+        <record id="demo_medico1" model="hospital.medico">
+            <field name="name">Dr. Juan Cadsa Wowo</field>
+            <field name="numero_colegiado">123</field>
+        </record>
+
+        <record id="demo_medico2" model="hospital.medico">
+            <field name="name">Alex Peresd Wasdfds</field>
+            <field name="numero_colegiado">10</field>
+        </record>
+
+        <record id="demo_paciente1" model="hospital.paciente">
+            <field name="name">Perrr perr wersd</field>
+            <field name="sintomas">Tos seca y fiebre alta</field>
+        </record>
+
+        <record id="demo_paciente2" model="hospital.paciente">
+            <field name="name">Ana Gómez</field>
+            <field name="sintomas">Dolor agudo en el brazo derecho</field>
+        </record>
+
+        <record id="demo_diagnostico1" model="hospital.diagnostico">
+            <field name="paciente_id" ref="demo_paciente1"></field>
+            <field name="medico_id" ref="demo_medico1"></field>
+            <field name="diagnostico">Gripe estacional. Se prescribe reposo y paracetamol</field>
+
+        </record>
+
+    </data>
+</odoo>

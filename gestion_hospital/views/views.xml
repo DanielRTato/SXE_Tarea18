@@ -1,0 +1,155 @@
+<odoo>
+    <data>
+        <!-- Paciente -->
+        <record id="view_hospital_paciente_form" model="ir.ui.view">
+            <field name="name">hospital.paciente.form</field>
+            <field name="model">hospital.paciente</field>
+            <field name="arch" type="xml">
+                <form string="Paciente">
+                    <sheet>
+                        <group>
+                            <field name="name" placeholder="Nombre del Paciente"/>
+                            <field name="sintomas"/>
+                        </group>
+                        <notebook>
+                            <page string="Historial Médico">
+                                <field name="ids_diagnosticos">
+                                    <list editable="bottom">
+                                        <field name="medico_id"/>
+                                        <field name="diagnostico"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hospital_paciente_list" model="ir.ui.view">
+            <field name="name">hospital.paciente.list</field>
+            <field name="model">hospital.paciente</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="sintomas"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_hospital_paciente" model="ir.actions.act_window">
+            <field name="name">Pacientes</field>
+            <field name="res_model">hospital.paciente</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Medicos -->
+        <record id="view_hospital_medico_form" model="ir.ui.view">
+            <field name="name">hospital.medico.form</field>
+            <field name="model">hospital.medico</field>
+            <field name="arch" type="xml">
+                <form string="Médico">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nombre del Médico"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="numero_colegiado"/>
+                        </group>
+                        <notebook>
+                            <page string="Pacientes Atendidos">
+                                <field name="ids_diagnosticos">
+                                    <list editable="bottom">
+                                        <field name="paciente_id"/>
+                                        <field name="diagnostico"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hospital_medico_list" model="ir.ui.view">
+            <field name="name">hospital.medico.list</field>
+            <field name="model">hospital.medico</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="numero_colegiado"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_hospital_medico" model="ir.actions.act_window">
+            <field name="name">Médicos</field>
+            <field name="res_model">hospital.medico</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- diagnostico -->
+        <record id="view_hospital_diagnostico_form" model="ir.ui.view">
+            <field name="name">hospital.diagnostico.form</field>
+            <field name="model">hospital.diagnostico</field>
+            <field name="arch" type="xml">
+                <form string="Diagnóstico">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="paciente_id"/>
+                                <field name="medico_id"/>
+                            </group>
+                            <group>
+                                <field name="diagnostico"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hospital_diagnostico_list" model="ir.ui.view">
+            <field name="name">hospital.diagnostico.list</field>
+            <field name="model">hospital.diagnostico</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="paciente_id"/>
+                    <field name="medico_id"/>
+                    <field name="diagnostico"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_hospital_diagnostico" model="ir.actions.act_window">
+            <field name="name">Diagnósticos</field>
+            <field name="res_model">hospital.diagnostico</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem name="Gestión Hospital" id="menu_hospital_root"/>
+
+        <menuitem name="Pacientes"
+                  id="menu_hospital_paciente"
+                  parent="menu_hospital_root"
+                  action="action_hospital_paciente"
+                  sequence="10"/>
+
+        <menuitem name="Médicos"
+                  id="menu_hospital_medico"
+                  parent="menu_hospital_root"
+                  action="action_hospital_medico"
+                  sequence="20"/>
+
+        <menuitem name="Diagnósticos"
+                  id="menu_hospital_diagnostico"
+                  parent="menu_hospital_root"
+                  action="action_hospital_diagnostico"
+                  sequence="30"/>
+        <!-- Top menu item -->
+
+
+    </data>
+</odoo>
